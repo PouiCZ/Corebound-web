@@ -38,8 +38,8 @@ export function SiteHeader({ user }: { user: HeaderUser }) {
             <span className="cb-display cb-gold-text text-xl font-bold tracking-[0.28em]">
               {site.name}
             </span>
-            <span className="mt-1 text-[0.58rem] uppercase tracking-[0.34em] text-mist">
-              {site.chronicle}
+            <span className="mt-1 text-[0.58rem] uppercase tracking-[0.28em] text-mist">
+              {site.season}
             </span>
           </span>
         </Link>

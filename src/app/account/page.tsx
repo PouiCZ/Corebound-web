@@ -6,7 +6,7 @@ import { Icon } from "@/components/ornaments";
 import { Panel } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
-import { site } from "@/lib/site-config";
+import { accountPage, site } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Můj účet",
@@ -114,10 +114,10 @@ export default async function AccountPage() {
         <Panel className="cb-clip p-8">
           <div className="flex items-center justify-between gap-4">
             <h2 className="cb-display text-xl font-bold text-gold-200">
-              Postavy
+              {accountPage.charactersTitle}
             </h2>
             <span className="text-xs uppercase tracking-[0.2em] text-mist/70">
-              {site.chronicle}
+              {site.season}
             </span>
           </div>
 
@@ -128,17 +128,16 @@ export default async function AccountPage() {
                 className="mx-auto h-8 w-8 text-gold-500/70"
               />
               <p className="cb-display mt-5 text-base font-bold text-gold-200">
-                Zatím žádná postava
+                {accountPage.charactersEmptyTitle}
               </p>
               <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-mist">
-                Postavy se sem propíšou automaticky, jakmile se poprvé přihlásíš
-                do hry tímto účtem.
+                {accountPage.charactersEmptyBody}
               </p>
               <Link
                 href="/download"
                 className="cb-btn cb-btn-ghost cb-clip mt-7"
               >
-                Jak začít
+                {accountPage.charactersEmptyButton}
               </Link>
             </div>
           ) : (
@@ -191,10 +190,10 @@ export default async function AccountPage() {
         {/* Zabezpečení */}
         <Panel className="cb-clip p-8">
           <h2 className="cb-display text-xl font-bold text-gold-200">
-            Zabezpečení
+            {accountPage.securityTitle}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Stejné heslo používáš i pro přihlášení do herního klienta.
+            {accountPage.securityBody}
           </p>
 
           <div className="mt-7">
@@ -203,7 +202,7 @@ export default async function AccountPage() {
 
           <div className="mt-9 border-t border-gold-500/15 pt-7">
             <h3 className="cb-display text-sm font-bold uppercase tracking-[0.16em] text-gold-300">
-              Přihlášená zařízení
+              {accountPage.devicesTitle}
             </h3>
             <ul className="mt-4 space-y-3">
               {sessions.map((session) => (
@@ -229,7 +228,7 @@ export default async function AccountPage() {
                 everywhere
                 className="cb-btn cb-btn-ghost cb-clip w-full text-xs"
               >
-                Odhlásit ze všech zařízení
+                {accountPage.logoutEverywhere}
               </LogoutButton>
             </div>
           </div>

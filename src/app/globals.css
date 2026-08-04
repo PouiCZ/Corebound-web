@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- *  Corebound – vizuální styl inspirovaný Lineage II: Interlude
+ *  Corebound – vizuální styl světa Vharran
  *  Tmavý kámen, tepané zlato, arkánová modř a uhlíkové jiskry.
  * ------------------------------------------------------------------ */
 
@@ -143,7 +143,7 @@ body {
     var(--shadow-relic);
 }
 
-/* Zkosené rohy jako u interface okna z Interlude. */
+/* Zkosené rohy jako u herního interface. */
 .cb-clip {
   clip-path: polygon(
     14px 0,

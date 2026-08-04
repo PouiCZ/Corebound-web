@@ -1,11 +1,17 @@
 # Corebound — web MMO RPG serveru
 
-Web pro Lineage II: Interlude (C6) server **Corebound**. Prezentační stránky
-plus plnohodnotný účtový systém (registrace, přihlášení, panel účtu) napojený
-na databázi.
+Web pro MMORPG **Corebound** (svět Vharran). Prezentační stránky plus
+plnohodnotný účtový systém (registrace, přihlášení, panel účtu) napojený na
+databázi.
 
-Vizuální styl vychází z UI Interlude: tmavý kámen, tepané zlato, zkosené rohy
-panelů, runové kruhy a serifové nadpisy (Cinzel).
+Vizuální styl: tmavý kámen, tepané zlato, zkosené rohy panelů, runové kruhy a
+serifové nadpisy (Cinzel).
+
+> **Text a lore.** Veškerý text webu žije v `src/lib/site-config.ts`.
+> Komponenty jen vykreslují, co tam najdou – lore, jména rodů, měst, rates i
+> popisky měň výhradně tam. Lore v repu je originální placeholder pro Corebound
+> (svět Vharran, rody Vhardi / Sylen / Nokturni / Grath / Kovari); nahraď ho
+> svým kánonem a struktura zůstane.
 
 ## Technologie
 
@@ -76,7 +82,7 @@ src/
     session.ts           vytvoření/ověření/zrušení relace
     auth-actions.ts      server actions: registrace, login, logout, změna hesla
     validation.ts        Zod schémata
-    site-config.ts       obsah serveru (rates, features, roadmapa, odkazy)
+    site-config.ts       VEŠKERÝ TEXT WEBU (lore, rates, rody, roadmapa, odkazy)
     server-status.ts     stav světa
   proxy.ts               optimistické přesměrování /account a /login
 ```
@@ -113,7 +119,7 @@ která jména jsou obsazená.
   z denní doby. Počet registrovaných účtů je skutečný. Až poběží login server,
   stačí přepsat tělo `getServerStatus()`.
 - **Postavy** v panelu účtu se čtou z tabulky `Character`; propojení s herní
-  databází L2J je potřeba doplnit (import nebo pohled do herní DB).
+  databází je potřeba doplnit (import nebo pohled do herní DB).
 - **Odkazy na stažení klienta** jsou placeholdery v `src/lib/site-config.ts`.
 
 ## Nasazení
@@ -127,5 +133,4 @@ Před nasazením do produkce:
 
 ---
 
-Fanouškovský projekt bez vazby na NCSOFT. Lineage II a související ochranné
-známky jsou majetkem NCSOFT Corporation.
+Corebound je nezávislé MMORPG. Všechna práva vyhrazena.

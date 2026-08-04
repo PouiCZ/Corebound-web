@@ -6,30 +6,12 @@ import { RegisterForm } from "@/components/register-form";
 import { Icon } from "@/components/ornaments";
 import { Panel } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
+import { registerPage, site } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Registrace",
-  description:
-    "Založ si účet na serveru Corebound a vstup do světa Interlude během minuty.",
+  description: `Založ si účet na serveru ${site.name} a vstup do světa ${site.world} během minuty.`,
 };
-
-const steps = [
-  {
-    icon: "users",
-    title: "Založ účet",
-    body: "Jméno účtu, e-mail a heslo. Stejné údaje použiješ i v herním klientovi.",
-  },
-  {
-    icon: "download",
-    title: "Stáhni klienta",
-    body: "Plný Interlude klient s patchem, nebo jen patch, pokud už hru máš.",
-  },
-  {
-    icon: "sword",
-    title: "Vytvoř postavu",
-    body: "Pět ras, 31 povolání. Do 40. levelu je změna cesty zdarma.",
-  },
-];
 
 export default async function RegisterPage() {
   if (await getCurrentUser()) {
@@ -38,9 +20,9 @@ export default async function RegisterPage() {
 
   return (
     <AuthShell
-      eyebrow="Nový hráč"
-      title="Založit účet"
-      subtitle="Jeden účet pro web i pro hru. Žádné poplatky, žádné čekání na schválení."
+      eyebrow={registerPage.eyebrow}
+      title={registerPage.title}
+      subtitle={registerPage.subtitle}
       footer={
         <>
           Už tu účet máš?{" "}
@@ -51,13 +33,13 @@ export default async function RegisterPage() {
       }
       aside={
         <Panel className="cb-clip h-full p-8 sm:p-10">
-          <p className="cb-eyebrow">Tři kroky do hry</p>
+          <p className="cb-eyebrow">{registerPage.asideEyebrow}</p>
           <h2 className="cb-display mt-4 text-2xl font-bold text-gold-200">
-            Než se rozezní gongy Gludia
+            {registerPage.asideTitle}
           </h2>
 
           <ol className="mt-9 space-y-7">
-            {steps.map((step, index) => (
+            {registerPage.steps.map((step, index) => (
               <li key={step.title} className="flex gap-5">
                 <span className="relative flex h-11 w-11 shrink-0 items-center justify-center border border-gold-500/40 text-gold-400">
                   <Icon name={step.icon} className="h-5 w-5" />
@@ -79,8 +61,7 @@ export default async function RegisterPage() {
 
           <div className="mt-10 border-t border-gold-500/15 pt-6">
             <p className="text-xs leading-relaxed text-mist/80">
-              Heslo ukládáme výhradně jako bcrypt hash a relace držíme v
-              databázi – kdykoli se dají odhlásit na všech zařízeních.
+              {registerPage.asideNote}
             </p>
           </div>
         </Panel>

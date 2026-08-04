@@ -1,12 +1,6 @@
 import Link from "next/link";
-import { navigation, site } from "@/lib/site-config";
+import { footer, navigation, site } from "@/lib/site-config";
 import { CoreboundSigil, Icon } from "@/components/ornaments";
-
-const legalLinks = [
-  { href: "/server#pravidla", label: "Pravidla serveru" },
-  { href: "/server#rates", label: "Rates & nastavení" },
-  { href: "/download", label: "Instalace klienta" },
-];
 
 export function SiteFooter() {
   return (
@@ -36,7 +30,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="cb-eyebrow">Navigace</h3>
+          <h3 className="cb-eyebrow">{footer.navTitle}</h3>
           <ul className="mt-5 space-y-3 text-sm">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -52,9 +46,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="cb-eyebrow">Hráčům</h3>
+          <h3 className="cb-eyebrow">{footer.playersTitle}</h3>
           <ul className="mt-5 space-y-3 text-sm">
-            {legalLinks.map((item) => (
+            {footer.playerLinks.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
@@ -64,14 +58,6 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/register"
-                className="text-mist transition-colors hover:text-gold-200"
-              >
-                Založit účet
-              </Link>
-            </li>
           </ul>
         </div>
       </div>
@@ -79,13 +65,9 @@ export function SiteFooter() {
       <div className="border-t border-gold-500/12">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-mist/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            © {new Date().getFullYear()} {site.name}. Fanouškovský projekt bez
-            vazby na NCSOFT.
+            © {new Date().getFullYear()} {site.name}
           </p>
-          <p>
-            Lineage II a všechny související ochranné známky jsou majetkem
-            NCSOFT Corporation.
-          </p>
+          <p>{footer.legal}</p>
         </div>
       </div>
     </footer>

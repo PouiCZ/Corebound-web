@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CoreboundSigil, Divider, RuneCircle } from "@/components/ornaments";
+import { notFoundPage } from "@/lib/site-config";
 
 export default function NotFound() {
   return (
@@ -13,18 +14,17 @@ export default function NotFound() {
         </p>
         <Divider className="mx-auto mt-6 max-w-xs" />
         <h1 className="cb-display mt-6 text-2xl font-bold text-gold-200">
-          Tahle cesta vede do prázdna
+          {notFoundPage.title}
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-mist">
-          Stránka, kterou hledáš, buď zmizela s rozlomením jádra, nebo nikdy
-          neexistovala. Zkus se vrátit na začátek.
+          {notFoundPage.body}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/" className="cb-btn cb-btn-primary cb-clip">
-            Zpět domů
+            {notFoundPage.primary}
           </Link>
           <Link href="/news" className="cb-btn cb-btn-ghost cb-clip">
-            Novinky
+            {notFoundPage.secondary}
           </Link>
         </div>
       </div>

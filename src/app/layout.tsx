@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "Lineage 2",
-    "Interlude",
-    "L2 server",
+    site.name,
     "MMORPG",
-    "Corebound",
     "PvP server",
+    "hardcore MMO",
+    site.world,
+    "české MMO",
   ],
   openGraph: {
     title: `${site.name} – ${site.tagline}`,

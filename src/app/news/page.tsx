@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryBadge, PageHeader, Panel, Section } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
+import { newsPage } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Novinky",
-  description:
-    "Patch noty, eventy a oznámení ze serveru Corebound – kronika rozlomeného jádra.",
+  title: newsPage.title,
+  description: newsPage.description,
 };
 
 export const dynamic = "force-dynamic";
@@ -19,16 +19,16 @@ export default async function NewsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Z kroniky"
-        title="Novinky"
-        description="Co se ve světě Corebound děje, co se chystá a co jsme právě opravili."
+        eyebrow={newsPage.eyebrow}
+        title={newsPage.title}
+        description={newsPage.description}
       />
 
       <Section className="pt-4">
         {posts.length === 0 ? (
           <Panel className="cb-clip mx-auto max-w-lg p-12 text-center">
             <p className="cb-display text-lg font-bold text-gold-200">
-              Kronika je zatím prázdná
+              {newsPage.emptyTitle}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-mist">
               Naplň databázi příkazem{" "}

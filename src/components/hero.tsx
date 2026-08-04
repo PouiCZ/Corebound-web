@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Countdown } from "@/components/countdown";
 import { CoreboundSigil, Icon, RuneCircle } from "@/components/ornaments";
-import { site } from "@/lib/site-config";
+import { hero, site } from "@/lib/site-config";
 import type { ServerStatus } from "@/lib/server-status";
 
 export function Hero({
@@ -29,7 +29,7 @@ export function Hero({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-300" />
               </span>
-              Grand Opening · 12. 9. 2026
+              {hero.badge}
             </span>
           </div>
 
@@ -38,8 +38,8 @@ export function Hero({
           </div>
 
           {/* Velikost i prostrkání škálujeme s šířkou, ať se nápis vejde i na mobil. */}
-          <h1 className="cb-anim-rise cb-display cb-gold-text mt-7 text-[clamp(2.15rem,10.5vw,4.75rem)] font-black leading-[0.95] tracking-[0.08em] sm:tracking-[0.14em] [animation-delay:140ms]">
-            COREBOUND
+          <h1 className="cb-anim-rise cb-display cb-gold-text mt-7 text-[clamp(2.15rem,10.5vw,4.75rem)] font-black leading-[0.95] tracking-[0.08em] uppercase sm:tracking-[0.14em] [animation-delay:140ms]">
+            {site.name}
           </h1>
 
           <p className="cb-anim-rise cb-display mt-5 text-sm uppercase tracking-[0.44em] text-gold-400/90 sm:text-base [animation-delay:200ms]">
@@ -47,11 +47,8 @@ export function Hero({
           </p>
 
           <p className="cb-anim-rise mx-auto mt-8 max-w-xl text-[0.98rem] leading-relaxed text-mist [animation-delay:260ms]">
-            Svět Aden se rozlomil a jeho jádro leží nestřežené. Postav se do čela
-            klanu, dobývej hrady a piš kroniku, kterou si server bude pamatovat.{" "}
-            <span className="text-parchment">
-              Nízké rates, poctivé PvP, žádné pay-to-win.
-            </span>
+            {hero.lead}{" "}
+            <span className="text-parchment">{hero.leadHighlight}</span>
           </p>
 
           <div className="cb-anim-rise mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:320ms]">
@@ -72,7 +69,7 @@ export function Hero({
           </div>
 
           <div className="cb-anim-rise mx-auto mt-14 max-w-md [animation-delay:400ms]">
-            <p className="cb-eyebrow mb-4">Do startu zbývá</p>
+            <p className="cb-eyebrow mb-4">{hero.countdownLabel}</p>
             <Countdown target={site.grandOpening} />
           </div>
         </div>
@@ -139,7 +136,7 @@ function LiveStat({
   );
 }
 
-/** Nízkopolygonová silueta hradeb Aden na spodním okraji hrdinské sekce. */
+/** Nízkopolygonová silueta hradeb na spodním okraji hrdinské sekce. */
 function TowerSilhouette() {
   return (
     <svg

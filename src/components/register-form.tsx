@@ -20,7 +20,7 @@ export function RegisterForm() {
           name="username"
           type="text"
           autoComplete="username"
-          placeholder="např. GludioKnight"
+          placeholder="např. AshmereKnight"
           defaultValue={state?.values?.username ?? ""}
           key={`u-${state?.values?.username}`}
           maxLength={20}

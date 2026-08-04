@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth-shell";
 import { LoginForm } from "@/components/login-form";
 import { getCurrentUser } from "@/lib/session";
+import { loginPage, site } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Přihlášení",
-  description: "Přihlas se ke svému účtu na serveru Corebound.",
+  description: `Přihlas se ke svému účtu na serveru ${site.name}.`,
 };
 
 export default async function LoginPage() {
@@ -17,9 +18,9 @@ export default async function LoginPage() {
 
   return (
     <AuthShell
-      eyebrow="Vítej zpět"
-      title="Přihlášení"
-      subtitle="Zadej údaje svého herního účtu. Přihlášení platí 14 dní."
+      eyebrow={loginPage.eyebrow}
+      title={loginPage.title}
+      subtitle={loginPage.subtitle}
       footer={
         <>
           Ještě nemáš účet?{" "}

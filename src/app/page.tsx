@@ -11,7 +11,15 @@ import {
 import { prisma } from "@/lib/prisma";
 import { getServerStatus } from "@/lib/server-status";
 import { getCurrentUser } from "@/lib/session";
-import { classes, features, rates, roadmap, site } from "@/lib/site-config";
+import {
+  features,
+  homeSections,
+  races,
+  racesCta,
+  rates,
+  roadmap,
+  site,
+} from "@/lib/site-config";
 
 // Stav serveru i novinky se čtou z DB při každém požadavku.
 export const dynamic = "force-dynamic";
@@ -29,11 +37,7 @@ export default async function HomePage() {
 
       {/* --- Přednosti serveru --- */}
       <Section id="features">
-        <SectionHeading
-          eyebrow="Proč Corebound"
-          title="Interlude, jak má být"
-          description="Server stavíme pro lidi, kteří si pamatují, jak chutnal první Baium. Žádné zkratky, ale ani zbytečná frustrace."
-        />
+        <SectionHeading {...homeSections.features} />
 
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
@@ -58,9 +62,9 @@ export default async function HomePage() {
       {/* --- Rates --- */}
       <Section id="rates" className="border-y border-gold-500/12 bg-ink-900/40">
         <SectionHeading
-          eyebrow="Nastavení světa"
-          title="Rates a pravidla"
-          description="Vyvážené tak, aby cesta na 80. level trvala měsíce, ne roky – a aby si jí hráč vážil."
+          eyebrow={homeSections.rates.eyebrow}
+          title={homeSections.rates.title}
+          description={homeSections.rates.description}
         />
 
         <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,21 +80,17 @@ export default async function HomePage() {
 
         <div className="mt-10 text-center">
           <Link href="/server" className="cb-btn cb-btn-ghost cb-clip">
-            Kompletní nastavení serveru
+            {homeSections.rates.button}
           </Link>
         </div>
       </Section>
 
-      {/* --- Rasy --- */}
+      {/* --- Rody --- */}
       <Section id="races">
-        <SectionHeading
-          eyebrow="Volba cesty"
-          title="Pět ras, jedna kronika"
-          description="Každá rasa má v Corebound své nezastupitelné místo – od dwarfské ekonomiky po dark elfí nájezdy."
-        />
+        <SectionHeading {...homeSections.races} />
 
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {classes.map((race) => (
+          {races.map((race) => (
             <Panel
               key={race.name}
               className="cb-clip group relative overflow-hidden p-7"
@@ -114,16 +114,16 @@ export default async function HomePage() {
 
           <Panel className="cb-clip flex flex-col justify-center p-7 text-center">
             <p className="cb-display text-lg font-bold text-gold-200">
-              Ještě váháš?
+              {racesCta.title}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-mist">
-              Do 40. levelu je změna povolání zdarma. Vyzkoušej si víc cest.
+              {racesCta.body}
             </p>
             <Link
               href="/register"
               className="cb-btn cb-btn-primary cb-clip mt-6 self-center"
             >
-              Vstoupit do světa
+              {racesCta.button}
             </Link>
           </Panel>
         </div>
@@ -135,11 +135,11 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               align="left"
-              eyebrow="Z kroniky"
-              title="Poslední zprávy"
+              eyebrow={homeSections.news.eyebrow}
+              title={homeSections.news.title}
             />
             <Link href="/news" className="cb-btn cb-btn-ghost cb-clip shrink-0">
-              Všechny novinky
+              {homeSections.news.button}
             </Link>
           </div>
 
@@ -178,11 +178,7 @@ export default async function HomePage() {
 
       {/* --- Roadmapa --- */}
       <Section id="roadmap">
-        <SectionHeading
-          eyebrow="Plán vývoje"
-          title="Cesta ke Frintezze"
-          description="Obsah otevíráme postupně, aby měl každý kus světa svůj čas na scéně."
-        />
+        <SectionHeading {...homeSections.roadmap} />
 
         <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {roadmap.map((item, index) => (
@@ -218,20 +214,21 @@ export default async function HomePage() {
         <Panel className="cb-clip relative overflow-hidden px-6 py-16 text-center sm:px-14">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_0%,rgba(208,167,92,0.14),transparent_70%)]" />
           <div className="relative">
-            <p className="cb-eyebrow">Jádro čeká</p>
+            <p className="cb-eyebrow">{homeSections.cta.eyebrow}</p>
             <h2 className="cb-display cb-gold-text mt-5 text-3xl font-bold sm:text-5xl">
-              Napiš svou kroniku
+              {homeSections.cta.title}
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-[0.97rem] leading-relaxed text-mist">
-              Registrace zabere minutu, klienta stáhneš za deset. Zbytek už je na
-              tobě a tvém klanu.
+              {homeSections.cta.body}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href={user ? "/account" : "/register"}
                 className="cb-btn cb-btn-primary cb-clip w-full sm:w-auto"
               >
-                {user ? "Můj účet" : "Vytvořit účet"}
+                {user
+                  ? homeSections.cta.primaryLoggedIn
+                  : homeSections.cta.primary}
               </Link>
               <a
                 href={site.discordUrl}
@@ -240,7 +237,7 @@ export default async function HomePage() {
                 className="cb-btn cb-btn-ghost cb-clip w-full sm:w-auto"
               >
                 <Icon name="discord" filled className="h-4 w-4" />
-                Přidat se na Discord
+                {homeSections.cta.secondary}
               </a>
             </div>
           </div>

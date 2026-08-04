@@ -1,6 +1,8 @@
 /**
  * Naplní databázi ukázkovým obsahem: novinky, demo účet a pár postav.
  * Spouští se přes `npm run db:seed`.
+ *
+ * Lore níže je placeholder pro svět Vharran – přepiš ho svým kánonem.
  */
 import "dotenv/config";
 import bcrypt from "bcryptjs";
@@ -14,59 +16,59 @@ const prisma = new PrismaClient({ adapter });
 
 const news = [
   {
-    slug: "grand-opening-12-9-2026",
-    title: "Grand Opening: brány Aden se otevírají 12. září",
+    slug: "otevreni-sveta-12-9-2026",
+    title: "Brány Ashmere se otevírají 12. září",
     category: "NEWS",
     excerpt:
-      "Datum je potvrzené. Server startuje v pátek 12. 9. 2026 v 20:00 středoevropského času, hned s plnou mapou a všemi městy.",
+      "Datum je potvrzené. Svět Vharran startuje v pátek 12. 9. 2026 ve 20:00 středoevropského času, hned s celou mapou a všemi pěti městy.",
     body: `Po devíti měsících vývoje a třech kolech uzavřené bety je datum na stole. Corebound startuje v pátek 12. září 2026 ve 20:00.
 
-Start bude bez wipe, bez hlavy a paty i bez „early access“ pro donatéry. Všichni začínají ve stejnou vteřinu na stejné startovní čáře.
+Start bude bez wipe, bez odstupňovaného přístupu i bez „early access" pro donátory. Všichni začínají ve stejnou vteřinu na stejné startovní čáře.
 
 Co je připravené na den startu:
-- Všechna města, vesnice i lovecké lokace bez uzamčení
-- Kompletní A-grade craft, S-grade se otevírá s fází IV
-- Sedm hradů, první sieges dva týdny po startu
-- Vánoční a halloweenské eventy podle kalendáře
+- Všech pět měst i všechny lovecké oblasti bez uzamčení
+- Kompletní řemesla do čtvrté třídy, pátá se otevírá s fází IV
+- Sedm pevností, první obléhání dva týdny po startu
+- Sezónní události podle kalendáře
 
 Registrace už běží, klienta si můžeš stáhnout kdykoli. Doporučujeme nenechávat stahování na poslední chvíli, plný balíček má skoro sedm gigabajtů.`,
     publishedAt: new Date("2026-07-28T10:00:00Z"),
   },
   {
-    slug: "patch-1-0-4-balanc-a-geodata",
-    title: "Patch 1.0.4 – balanc dýk, geodata v Antharas Lair",
+    slug: "patch-1-0-4-balanc-a-kolize",
+    title: "Patch 1.0.4 – balanc čepelí, kolize v Popelových katakombách",
     category: "UPDATE",
     excerpt:
-      "Dýkaři dostali snížený crit rate proti cílům s vyšším P.Def, opravili jsme pathfinding v doupěti Antharase a mob spawn v Cruma Tower.",
+      "Duskblade dostal snížený kritický zásah proti cílům s vyšší obranou, opravili jsme pathfinding v Popelových katakombách a rozmístění nepřátel ve Vyhaslé věži.",
     body: `Změny v balancu:
-- Mortal Blow: crit rate proti cílům nad 3000 P.Def snížen o 8 %
-- Backstab: úhel z 60° zúžen na 45°, poškození zvýšeno o 4 %
-- Overlord: Seal of Blockade nyní správně stackuje s Chant of Victory
-- Warsmith: šance na kritický craft zvýšena z 3 % na 5 %
+- Stínová rána: kritický zásah proti cílům nad 3000 obrany snížen o 8 %
+- Úder zezadu: úhel z 60° zúžen na 45°, poškození zvýšeno o 4 %
+- Warhorn Chieftain: Pečeť blokády nyní správně stackuje s Chorálem vítězství
+- Forgewright: šance na kritickou výrobu zvýšena z 3 % na 5 %
 
 Opravy světa:
-- Antharas Lair: opraveno propadání mobů pod terén v západním křídle
-- Cruma Tower 3F: spawn Krator's Bodyguards vrácen na retail hodnoty
-- Ivory Tower: gatekeeper už neteleportuje doprostřed zdi
+- Popelové katakomby: opraveno propadání nepřátel pod terén v západním křídle
+- Vyhaslá věž, 3. patro: rozmístění stráží vráceno na původní hodnoty
+- Sylenna: průvodce už neteleportuje doprostřed hradby
 
-Změny jsou nasazené bez nutnosti stahovat nový patch – stačí restart klienta.`,
+Změny jsou nasazené bez nutnosti stahovat novou aktualizaci – stačí restart klienta.`,
     publishedAt: new Date("2026-07-19T15:30:00Z"),
   },
   {
-    slug: "event-lov-na-uhlikove-jiskry",
-    title: "Event: Lov na uhlíkové jiskry",
+    slug: "udalost-lov-na-strepy-jadra",
+    title: "Událost: Lov na střepy Jádra",
     category: "EVENT",
     excerpt:
-      "Od pátku padají z mobů uhlíkové jiskry. Vyměň je u eventního NPC v Giran za buffy, XP scrolly nebo kosmetické pláště.",
-    body: `Rozlomené jádro roní jiskry po celém kontinentu. Každý mob v rozsahu ±8 levelů má šanci upustit Uhlíkovou jiskru.
+      "Od pátku padají z nepřátel střepy Jádra. Vyměň je u Strážce střepů v Duskvale za posily, svitky zkušeností nebo kosmetické pláště.",
+    body: `Rozlomené Jádro roní střepy po celém kontinentu. Každý nepřítel v rozsahu ±8 úrovní má šanci upustit Střep Jádra.
 
-Odměny u NPC Sparkkeeper v Giranu:
-- 10 jisker → Scroll of Escape ×5
-- 50 jisker → Blessed Scroll of Resurrection
-- 200 jisker → EXP Rune 30 % na 24 hodin
-- 1000 jisker → kosmetický plášť Emberbound (permanentní)
+Odměny u Strážce střepů v Duskvale:
+- 10 střepů → Svitek úniku ×5
+- 50 střepů → Žehnaný svitek vzkříšení
+- 200 střepů → Runa zkušeností 30 % na 24 hodin
+- 1000 střepů → kosmetický plášť Popelný závoj (trvalý)
 
-Event běží dva týdny a jiskry se po jeho skončení promění v prach. Neschovávej si je na později.`,
+Událost běží dva týdny a střepy se po jejím skončení promění v prach. Neschovávej si je na později.`,
     publishedAt: new Date("2026-07-11T09:00:00Z"),
   },
   {
@@ -77,9 +79,9 @@ Event běží dva týdny a jiskry se po jeho skončení promění v prach. Nesch
       "Za první měsíc uzavřené bety padlo 214 účtů. Popisujeme, jak detekce funguje a proč nebudeme zveřejňovat detaily.",
     body: `Detekce stojí na třech vrstvách: ochrana klienta, serverová heuristika a lidský dohled.
 
-Klientská vrstva hlídá injektáž do procesu hry. Serverová sleduje vzorce pohybu, přesnost cílení a nepřirozeně pravidelné intervaly akcí. Poslední slovo má vždy GM tým – automat sám nikdy nebanuje.
+Klientská vrstva hlídá zásahy do procesu hry. Serverová sleduje vzorce pohybu, přesnost cílení a nepřirozeně pravidelné intervaly akcí. Poslední slovo má vždy tým dozorců – automat sám nikdy nebanuje.
 
-Za první měsíc bety padlo 214 účtů, z toho 189 za Adrenaline a 25 za multibox farmy nad povolený limit. Odvolání vyřizujeme na Discordu do 48 hodin.
+Za první měsíc bety padlo 214 účtů, z toho 189 za externí automatizaci a 25 za farmy z více oken nad povolený limit. Odvolání vyřizujeme na Discordu do 48 hodin.
 
 Konkrétní detekční pravidla nezveřejňujeme, a to schválně. Každý zveřejněný detail je návod, jak ho obejít.`,
     publishedAt: new Date("2026-06-30T12:00:00Z"),
@@ -89,8 +91,8 @@ Konkrétní detekční pravidla nezveřejňujeme, a to schválně. Každý zveř
 const demoCharacters = [
   {
     name: "Aurelian",
-    className: "Phoenix Knight",
-    race: "Human",
+    className: "Aegis Warden",
+    race: "Vhardi",
     level: 78,
     pvp: 412,
     pk: 9,
@@ -98,8 +100,8 @@ const demoCharacters = [
   },
   {
     name: "Nyxaris",
-    className: "Shillien Templar",
-    race: "Dark Elf",
+    className: "Duskblade",
+    race: "Nokturni",
     level: 76,
     pvp: 287,
     pk: 41,
@@ -107,8 +109,8 @@ const demoCharacters = [
   },
   {
     name: "Brakkos",
-    className: "Fortune Seeker",
-    race: "Dwarf",
+    className: "Forgewright",
+    race: "Kovari",
     level: 71,
     pvp: 18,
     pk: 0,
@@ -144,7 +146,9 @@ async function main() {
       create: { ...character, userId: demoUser.id },
     });
   }
-  console.log(`✔ Demo účet: demoplayer / demo1234 (${demoCharacters.length} postavy)`);
+  console.log(
+    `✔ Demo účet: demoplayer / demo1234 (${demoCharacters.length} postavy)`,
+  );
 }
 
 main()

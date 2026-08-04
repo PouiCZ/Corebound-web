@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CategoryBadge, Panel } from "@/components/ui";
 import { Divider } from "@/components/ornaments";
 import { prisma } from "@/lib/prisma";
+import { newsPage } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function NewsDetailPage(props: PageProps<"/news/[slug]">) {
         href="/news"
         className="cb-display text-xs uppercase tracking-[0.22em] text-mist hover:text-gold-300"
       >
-        ← Zpět na novinky
+        {newsPage.backLink}
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -86,7 +87,7 @@ export default async function NewsDetailPage(props: PageProps<"/news/[slug]">) {
 
       {related.length > 0 && (
         <div className="mt-16 border-t border-gold-500/15 pt-10">
-          <h2 className="cb-eyebrow">Další z kroniky</h2>
+          <h2 className="cb-eyebrow">{newsPage.relatedTitle}</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {related.map((item) => (
               <Link key={item.id} href={`/news/${item.slug}`} className="group">
