@@ -1,0 +1,77 @@
+// Corebound – databázové schéma
+// Dokumentace: https://pris.ly/d/prisma-schema
+//
+// Výchozí provider je SQLite, aby šel projekt spustit bez další infrastruktury.
+// Pro produkci přepni `provider` na "postgresql" (nebo "mysql"), uprav DATABASE_URL
+// v .env a v src/lib/prisma.ts vyměň driver adapter (viz komentář v souboru).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Herní / webový účet hráče.
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         String    @default("PLAYER") // PLAYER | GM | ADMIN
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  lastLoginAt  DateTime?
+
+  sessions   Session[]
+  characters Character[]
+
+  @@index([createdAt])
+}
+
+/// Serverem držená relace. V cookie je pouze podepsaný JWT s ID relace,
+/// takže se dá kdykoli odvolat (odhlášení na všech zařízeních, ban, ...).
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  userAgent String?
+  ip        String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Postava hráče – zobrazuje se v panelu účtu.
+model Character {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String   @unique
+  className String
+  race      String
+  level     Int      @default(1)
+  pvp       Int      @default(0)
+  pk        Int      @default(0)
+  online    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Novinky a patch noty na hlavní stránce.
+model NewsPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  body        String
+  category    String   @default("NEWS") // NEWS | UPDATE | EVENT
+  publishedAt DateTime @default(now())
+
+  @@index([publishedAt])
+}

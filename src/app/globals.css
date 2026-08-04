@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  Corebound – vizuální styl inspirovaný Lineage II: Interlude
+ *  Tmavý kámen, tepané zlato, arkánová modř a uhlíkové jiskry.
+ * ------------------------------------------------------------------ */
+
+@theme {
+  --color-ink-950: #05060a;
+  --color-ink-900: #090b12;
+  --color-ink-850: #0d1018;
+  --color-ink-800: #12151f;
+  --color-ink-700: #1a1e2b;
+  --color-ink-600: #262b3b;
+
+  --color-gold-50: #fbf3dd;
+  --color-gold-200: #edd9a3;
+  --color-gold-300: #e0c07d;
+  --color-gold-400: #d0a75c;
+  --color-gold-500: #b8873c;
+  --color-gold-600: #8f6528;
+  --color-gold-700: #63461b;
+
+  --color-arcane-300: #9dc3ff;
+  --color-arcane-400: #6d9bf0;
+  --color-arcane-500: #4a6fd0;
+  --color-arcane-700: #22305e;
+
+  --color-ember-400: #ff9d4d;
+  --color-ember-500: #e8641f;
+
+  --color-parchment: #d9d3c4;
+  --color-mist: #9aa0b4;
+
+  --font-display: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-relic: 0 24px 60px -24px rgb(0 0 0 / 0.9);
+  --shadow-glow-gold: 0 0 28px -6px rgb(208 167 92 / 0.45);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: color-mix(in srgb, var(--color-gold-500) 18%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Podklad celé stránky: mlha, arkánová záře a jemná kamenná textura. */
+.cb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% -8%,
+      rgb(74 111 208 / 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 88% 12%,
+      rgb(232 100 31 / 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 65% 60% at 10% 88%,
+      rgb(143 101 40 / 0.14),
+      transparent 65%
+    ),
+    linear-gradient(180deg, #05060a 0%, #080a11 45%, #05060a 100%);
+}
+
+.cb-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(255 255 255 / 0.014) 0px,
+    rgb(255 255 255 / 0.014) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* --- Typografie ---------------------------------------------------- */
+
+.cb-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.cb-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--color-gold-400);
+}
+
+.cb-gold-text {
+  background: linear-gradient(
+    180deg,
+    #fbf3dd 0%,
+    #e0c07d 42%,
+    #b8873c 72%,
+    #8f6528 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.55);
+}
+
+/* --- Panely a rámy ------------------------------------------------- */
+
+.cb-panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgb(18 21 31 / 0.92) 0%,
+    rgb(9 11 18 / 0.94) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 26%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.045),
+    inset 0 0 40px rgb(0 0 0 / 0.55),
+    var(--shadow-relic);
+}
+
+/* Zkosené rohy jako u interface okna z Interlude. */
+.cb-clip {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+/* Tepané rohy rámu – zlaté "L" v protilehlých rozích elementu. */
+.cb-corners::before,
+.cb-corners::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--color-gold-400);
+  opacity: 0.85;
+}
+
+.cb-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.cb-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Vodorovný zlatý oddělovač. */
+.cb-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold-500);
+}
+
+.cb-divider::before,
+.cb-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-gold-500) 65%, transparent),
+    transparent
+  );
+}
+
+/* --- Tlačítka ------------------------------------------------------ */
+
+.cb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.9rem;
+  transition:
+    transform 160ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.cb-btn:active {
+  transform: translateY(1px);
+}
+
+.cb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cb-btn-primary {
+  color: #1a1206;
+  background: linear-gradient(180deg, #f0d9a2 0%, #d0a75c 45%, #a67c31 100%);
+  border: 1px solid #f2e2b6;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    var(--shadow-glow-gold);
+}
+
+.cb-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fbf0cd 0%, #e0bd77 45%, #b98c39 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 0 34px -4px rgb(224 192 125 / 0.7);
+}
+
+.cb-btn-ghost {
+  color: var(--color-gold-200);
+  background: rgb(12 14 21 / 0.7);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.cb-btn-ghost:hover:not(:disabled) {
+  color: var(--color-gold-50);
+  background: rgb(26 30 43 / 0.85);
+  border-color: color-mix(in srgb, var(--color-gold-400) 75%, transparent);
+  box-shadow: 0 0 26px -10px rgb(208 167 92 / 0.75);
+}
+
+/* --- Formuláře ----------------------------------------------------- */
+
+.cb-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+  margin-bottom: 0.5rem;
+}
+
+.cb-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-gold-50);
+  background: rgb(5 6 10 / 0.85);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 28%, transparent);
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.6);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cb-input::placeholder {
+  color: color-mix(in srgb, var(--color-mist) 60%, transparent);
+}
+
+.cb-input:focus {
+  outline: none;
+  border-color: var(--color-gold-400);
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.6),
+    0 0 0 1px color-mix(in srgb, var(--color-gold-400) 55%, transparent),
+    0 0 22px -8px rgb(208 167 92 / 0.9);
+}
+
+.cb-input[aria-invalid="true"] {
+  border-color: #b4453a;
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(180 69 58 / 0.5);
+}
+
+/* --- Odkazy v navigaci --------------------------------------------- */
+
+.cb-nav-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+  transition: color 180ms ease;
+}
+
+.cb-nav-link:hover,
+.cb-nav-link[data-active="true"] {
+  color: var(--color-gold-200);
+}
+
+.cb-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-400),
+    transparent
+  );
+  transform: translateX(-50%);
+  transition: width 220ms ease;
+}
+
+.cb-nav-link:hover::after,
+.cb-nav-link[data-active="true"]::after {
+  width: 130%;
+}
+
+/* --- Animace ------------------------------------------------------- */
+
+@keyframes cb-pulse-ring {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes cb-rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cb-anim-rise {
+  animation: cb-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cb-anim-rotate-slow {
+  animation: cb-rotate-slow 90s linear infinite;
+}
+
+.cb-anim-pulse-ring {
+  animation: cb-pulse-ring 6s ease-in-out infinite;
+}
+
+.cb-anim-float {
+  animation: cb-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cb-anim-rise,
+  .cb-anim-rotate-slow,
+  .cb-anim-pulse-ring,
+  .cb-anim-float {
+    animation: none;
+  }
+}
+
+/* --- Scrollbar ----------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05060a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #63461b, #b8873c);
+  border: 2px solid #05060a;
+}
+
+::selection {
+  background: rgb(208 167 92 / 0.3);
+  color: var(--color-gold-50);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 2px;
+}
